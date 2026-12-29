@@ -1,5 +1,5 @@
 # AgentRules
-<p align="right">Latest Version: 1.0 | Build: 12292026</p>
+<p align="right">Latest Version: 2.5 | Build: 12292026</p>
 
 ---
 
