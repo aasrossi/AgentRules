@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AgentRules.Gate/AgentRules.Gate.csproj" />
+  <Project Path="AgentRules/AgentRules.csproj" />
+</Solution>

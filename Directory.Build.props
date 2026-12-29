@@ -1,0 +1,25 @@
+<Project>
+
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <BuildRoot>$(MSBuildThisFileDirectory)AgentRules.Build\</BuildRoot>
+    <BaseIntermediateOutputPath>$(BuildRoot)obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <!-- A stray project-level obj folder would otherwise compile its generated files a second time. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'AgentRules'">
+    <OutputPath>$(BuildRoot)$(Configuration)\</OutputPath>
+    <PublishDir>$(BuildRoot)Publish\</PublishDir>
+  </PropertyGroup>
+
+  <!-- Only the server writes to AgentRules.Build\<Configuration>, so parallel builds never share a file. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' != 'AgentRules'">
+    <BaseOutputPath>$(BuildRoot)obj\$(MSBuildProjectName)\bin\</BaseOutputPath>
+    <OutputPath>$(BaseOutputPath)$(Configuration)\</OutputPath>
+  </PropertyGroup>
+
+</Project>

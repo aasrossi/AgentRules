@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "AgentRules": {
+      "type": "stdio",
+      "command": "C:\\Users\\aasro\\Desktop\\MCP\\AgentRules\\AgentRules.Build\\Debug\\AgentRules.exe",
+      "args": []
+    }
+  }
+}
